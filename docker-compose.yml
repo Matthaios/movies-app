@@ -1,0 +1,25 @@
+services:
+  movies-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - TMDB_API_URL=${TMDB_API_URL}
+        - TMDB_READ_ACCESS_TOKEN=${TMDB_READ_ACCESS_TOKEN}
+    container_name: movies-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - TMDB_API_URL=${TMDB_API_URL}
+      - TMDB_READ_ACCESS_TOKEN=${TMDB_READ_ACCESS_TOKEN}
+
+    restart: unless-stopped
+    networks:
+      - movies-network
+
+networks:
+  movies-network:
+    driver: bridge
+
